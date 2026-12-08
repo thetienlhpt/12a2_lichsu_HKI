@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phiếu Học Tập Lịch Sử 12 - Chủ đề 2: ASEAN</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-green-light: #e8f5e9;
+    --bg-green-mid: #c8e6c9;
+    --deep-blue: #0d47a1;
+    --deep-blue-hover: #1565c0;
+    --deep-gold: #f57f17;
+    --gold-bright: #ffb300;
+    --deep-orange: #e65100;
+    --orange-hover: #ef6c00;
+    --white: #ffffff;
+    --text-dark: #1a237e;
+    --text-body: #212121;
+    --correct-bg: #e8f5e9;
+    --correct-border: #2e7d32;
+    --wrong-bg: #ffebee;
+    --wrong-border: #c62828;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-green-light);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(13, 71, 161, 0.05) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(230, 81, 0, 0.05) 0%, transparent 45%);
+    min-height: 100vh;
+    color: var(--text-body);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 56px;
+  }
+
+  /* Nền icon chìm nhẹ nhàng đa chủ đề */
+  .bg-icons-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%232e7d32' stroke-width='1.5'%3E%3C!-- Quả địa cầu --%3E%3Ccircle cx='42' cy='42' r='18'/%3E%3Cellipse cx='42' cy='42' rx='8' ry='18'/%3E%3Cline x1='24' y1='42' x2='60' y2='42'/%3E%3C!-- Cuốn sách mở --%3E%3Cpath d='M132 32 Q147 27 157 34 Q167 27 182 32 L182 54 Q167 49 157 56 Q147 49 132 54 Z'/%3E%3Cline x1='157' y1='34' x2='157' y2='56'/%3E%3C!-- Bó lúa biểu tượng đoàn kết --%3E%3Cpath d='M45 148 C40 133 42 123 45 113 M50 148 C50 133 50 120 50 110 M55 148 C60 133 58 123 55 113 M40 138 L60 138'/%3E%3C!-- La bàn lịch sử --%3E%3Ccircle cx='165' cy='150' r='16'/%3E%3Cpolygon points='165,138 169,150 165,162 161,150'/%3E%3C!-- Ngôi sao hòa bình --%3E%3Cpolygon points='102,88 105,97 114,97 107,102 110,111 102,106 94,111 97,102 90,97 99,97'/%3E%3C!-- Cột mốc / Đền đài --%3E%3Cpath d='M92 215 L122 215 M95 215 L95 195 M107 215 L107 195 M119 215 L119 195 M90 195 L107 183 L124 195 Z'/%3E%3C!-- Bút lông / Văn kiện --%3E%3Cpath d='M202 198 L222 178 L227 183 L207 203 Z'/%3E%3C!-- Cờ / Biểu tượng kết nối --%3E%3Ccircle cx='222' cy='52' r='12'/%3E%3Cpath d='M210 52 L234 52 M222 40 L222 64'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Chữ chìm mờ "Trong Phuc" nhỏ chéo nằm trên nền không ảnh hưởng nội dung */
+  .watermark-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Ctext x='50%25' y='50%25' font-family='Inter, Segoe UI, Arial, sans-serif' font-size='14' font-weight='600' fill='%230d47a1' fill-opacity='0.065' text-anchor='middle' dominant-baseline='middle' transform='rotate(-28 110 110)'%3ETrong Phuc%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Thanh tiêu đề trên cùng */
+  .top-header {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--deep-blue) 0%, #1565c0 100%);
+    color: var(--white);
+    padding: 12px 20px;
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.25);
+    border-bottom: 4px solid var(--gold-bright);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-left {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-subject {
+    background-color: var(--deep-gold);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 2px solid var(--white);
+    letter-spacing: 0.4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+  }
+
+  .header-center {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .school-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #fffde7;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.35);
+    letter-spacing: 0.7px;
+  }
+
+  .header-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .attempt-pill {
+    background-color: var(--deep-orange);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 2px solid var(--gold-bright);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .top-header {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      padding: 10px 12px;
+    }
+    .header-center {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-bottom: 4px;
+    }
+    .school-name {
+      font-size: 1.05rem;
+    }
+    .header-left {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .header-right {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .badge-subject, .attempt-pill {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+    }
+  }
+
+  /* Container chính */
+  .main-container {
+    position: relative;
+    z-index: 5;
+    max-width: 860px;
+    width: 100%;
+    margin: 24px auto 0;
+    padding: 0 16px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(13, 71, 161, 0.14);
+    border: 2px solid #bbdefb;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  /* Màn hình bắt đầu */
+  .start-banner {
+    background: linear-gradient(135deg, var(--deep-blue), #1976d2);
+    color: var(--white);
+    padding: 26px 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--deep-orange);
+  }
+
+  .start-banner h1 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    color: #fff9c4;
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+
+  .start-banner p {
+    font-size: 1rem;
+    opacity: 0.96;
+  }
+
+  .start-body {
+    padding: 28px 24px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 6px;
+    font-size: 0.98rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #90caf9;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #f8fbff;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--deep-orange);
+    box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.15);
+    background: var(--white);
+  }
+
+  .validation-msg {
+    display: none;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .validation-msg.show {
+    display: block;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--deep-orange), #f57c00);
+    color: var(--white);
+    font-size: 1.08rem;
+    font-weight: 800;
+    border: 2px solid var(--gold-bright);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(230, 81, 0, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(230, 81, 0, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Thanh thống kê trực tiếp trong quá trình làm */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    padding: 12px 18px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 2px solid var(--deep-gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .student-tag {
+    font-weight: 700;
+    color: var(--deep-blue);
+    font-size: 0.95rem;
+  }
+
+  .stats-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stat-item {
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .stat-done {
+    background: #e3f2fd;
+    color: var(--deep-blue);
+    border: 1px solid #90caf9;
+  }
+
+  .stat-correct {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #81c784;
+  }
+
+  .stat-wrong {
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #e57373;
+  }
+
+  .stat-turn {
+    background: #fff8e1;
+    color: var(--deep-orange);
+    border: 1px solid var(--gold-bright);
+  }
+
+  /* Thanh tiến trình */
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #c8e6c9;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border: 1px solid #81c784;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--deep-blue), var(--deep-gold), var(--deep-orange));
+    transition: width 0.35s ease;
+  }
+
+  /* Thẻ câu hỏi với nền pha màu đa dạng */
+  .question-card {
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: 0 10px 26px rgba(13, 71, 161, 0.14);
+    border: 2px solid var(--deep-blue);
+    transition: background 0.4s ease;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-number {
+    background: var(--deep-blue);
+    color: var(--white);
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    border-left: 5px solid var(--gold-bright);
+  }
+
+  .q-source {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--deep-orange);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 1px solid #ffcc80;
+  }
+
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #0d2b6b;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    padding: 14px 16px;
+    border-radius: 12px;
+    border-left: 4px solid var(--deep-orange);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 2px solid #90caf9;
+    border-radius: 12px;
+    font-size: 1.02rem;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.45;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--deep-gold);
+    background: #fffde7;
+    transform: translateX(4px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    background: var(--deep-blue);
+    color: var(--white);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: #1b5e20;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--correct-border);
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: #b71c1c;
+    font-weight: 700;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--wrong-border);
+  }
+
+  /* Hộp giải thích in nghiêng khi chọn nhầm câu sai */
+  .explanation-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #fff8e1;
+    border-left: 5px solid var(--deep-orange);
+    border-radius: 12px;
+    color: #4e342e;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    display: none;
+    box-shadow: 0 3px 10px rgba(230, 81, 0, 0.12);
+  }
+
+  .explanation-box.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* Nút Câu tiếp theo */
+  .next-wrap {
+    margin-top: 22px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn-next {
+    padding: 13px 28px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    background: #cfd8dc;
+    color: #78909c;
+    cursor: not-allowed;
+  }
+
+  .btn-next.active {
+    background: linear-gradient(135deg, var(--deep-blue), #1976d2);
+    color: var(--white);
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(13, 71, 161, 0.35);
+    border: 2px solid var(--gold-bright);
+    animation: pulseGlow 1.5s infinite;
+  }
+
+  .btn-next.active:hover {
+    background: linear-gradient(135deg, var(--deep-orange), #f57c00);
+    transform: translateY(-2px);
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(245, 127, 23, 0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(245, 127, 23, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 127, 23, 0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Màn hình tổng kết */
+  .result-box {
+    padding: 30px 24px;
+    text-align: center;
+  }
+
+  .student-summary-line {
+    background: linear-gradient(135deg, #e3f2fd, #fffde7);
+    border: 2px solid var(--deep-gold);
+    border-radius: 14px;
+    padding: 16px 22px;
+    margin: 12px auto 22px;
+    max-width: 680px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--deep-blue);
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+  }
+
+  .student-info-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+  }
+
+  .attempt-highlight {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--deep-orange);
+    background: #fff3e0;
+    padding: 4px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--deep-orange);
+    line-height: 1.2;
+  }
+
+  .score-circle {
+    width: 148px;
+    height: 148px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--deep-blue), #1565c0);
+    border: 6px solid var(--gold-bright);
+    color: var(--white);
+    margin: 0 auto 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(13, 71, 161, 0.28);
+  }
+
+  .score-big {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff59d;
+    line-height: 1.1;
+  }
+
+  .score-sub {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .feedback-msg {
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  .feedback-excellent {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 2px solid #4caf50;
+  }
+
+  .feedback-good {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border: 2px solid #2196f3;
+  }
+
+  .feedback-encourage {
+    background: #fff3e0;
+    color: #e65100;
+    border: 2px solid #ff9800;
+  }
+
+  .btn-retry {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--deep-orange), var(--deep-gold));
+    color: var(--white);
+    font-size: 1.08rem;
+    font-weight: 800;
+    border: 2px solid var(--white);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(230, 81, 0, 0.35);
+    text-transform: uppercase;
+    transition: transform 0.2s;
+  }
+
+  .btn-retry:hover {
+    transform: scale(1.03);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- Nền icon chìm & Watermark chéo -->
+<div class="bg-icons-layer"></div>
+<div class="watermark-layer"></div>
+
+<!-- Thanh tiêu đề trên cùng -->
+<header class="top-header">
+  <div class="header-left">
+    <span class="badge-subject">📘 Lịch sử 12</span>
+  </div>
+  <div class="header-center">
+    <div class="school-name">Trường THPT Minh Đạm</div>
+  </div>
+  <div class="header-right">
+    <span class="attempt-pill" id="headerAttemptBadge">🔄 Lượt làm bài: 1</span>
+  </div>
+</header>
+
+<div class="main-container">
+  <!-- MÀN HÌNH 1: NHẬP THÔNG TIN HỌC SINH -->
+  <div id="startScreen" class="card">
+    <div class="start-banner">
+      <h1>Phiếu Học Tập Lịch Sử 12</h1>
+      <p>Chủ đề 2: ASEAN – Những chặng đường lịch sử</p>
+    </div>
+    <div class="start-body">
+      <div class="info-grid">
+        <div class="form-group">
+          <label for="studentName">Họ và tên <span style="color:var(--deep-orange)">*</span></label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên..." autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Lớp <span style="color:var(--deep-orange)">*</span></label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" autocomplete="off">
+        </div>
+      </div>
+
+      <div id="validationMsg" class="validation-msg">
+        ⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài!
+      </div>
+
+      <button class="btn-primary" id="startBtn" type="button" onclick="startQuiz()">🚀 Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: LÀM BÀI TRẮC NGHIỆM -->
+  <div id="quizScreen" class="hidden">
+    <div class="stats-bar">
+      <div class="student-tag" id="quizStudentInfo">👤 Học sinh: ... | Lớp: ...</div>
+      <div class="stats-pills">
+        <span class="stat-item stat-turn" id="quizAttemptStat">🔄 Lượt: 1</span>
+        <span class="stat-item stat-done" id="statDone">📝 Đã làm: 0/50</span>
+        <span class="stat-item stat-correct" id="statCorrect">✅ Đúng: 0</span>
+        <span class="stat-item stat-wrong" id="statWrong">❌ Sai: 0</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="q-header">
+        <span class="q-number" id="qNumber">Câu 1 / 50</span>
+        <span class="q-source" id="qSectionTag">Bài tập vận dụng</span>
+      </div>
+      <div class="q-text" id="qText">Nội dung câu hỏi...</div>
+      <div class="options-list" id="optionsList"></div>
+      <div class="explanation-box" id="explanationBox"></div>
+      <div class="next-wrap">
+        <button class="btn-next" id="nextBtn" type="button" disabled onclick="nextQuestion()">Câu tiếp theo ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 3: KẾT QUẢ & TỔNG KẾT -->
+  <div id="resultScreen" class="card hidden">
+    <div class="start-banner">
+      <h1>Kết Quả Làm Bài</h1>
+      <p>Chủ đề 2: ASEAN – Những chặng đường lịch sử</p>
+    </div>
+    <div class="result-box">
+      <div class="student-summary-line">
+        <span class="student-info-text" id="resNameClass">Họ tên: ... - Lớp: ...</span>
+        <span class="attempt-highlight" id="resAttemptBadge">Lượt làm bài: 1</span>
+      </div>
+
+      <div class="score-circle">
+        <div class="score-big" id="resScore">0/50</div>
+        <div class="score-sub" id="resPercent">Đạt 0%</div>
+      </div>
+
+      <div class="feedback-msg" id="feedbackMsg"></div>
+
+      <button class="btn-retry" type="button" onclick="retryQuiz()">🔁 Làm lại bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// URL Google Apps Script Web App (tùy chọn gắn nếu giáo viên cần lưu kết quả)
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQu_vGbOsopcrkFm1Jd4vbHQkZkNm3Mk4koQeJ0au1JNXe2ndptleBNU11rDdjsp8/exec";
+
+// Toàn bộ câu hỏi trắc nghiệm nhiều lựa chọn từ tài liệu (50 câu)
+const QUESTIONS_DATA = [
+  // --- PHẦN II. BÀI TẬP VẬN DỤNG - PHẦN 1: CÂU HỎI TRẮC NGHIỆM NHIỀU LỰA CHỌN (20 CÂU) ---
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 1. Bối cảnh quốc tế nào sau đây dẫn đến quá trình hình thành của Hiệp hội các quốc gia Đông Nam Á (ASEAN)?",
+    options: [
+      "A. Các nước Đông Nam Á giành được độc lập, thống nhất.",
+      "B. Sự ra đời của tổ chức NATO và các liên minh quân sự.",
+      "C. Sự ra đời của Tổ chức Hiệp ước Vác-sa-va.",
+      "D. Sự phát triển của xu thế khu vực hoá trên thế giới."
+    ],
+    answer: 3,
+    explain: "Xu hướng khu vực hóa trên thế giới xuất hiện từ những năm 50, 60 của thế kỉ XX và ngày càng phổ biến đã cổ vũ các nước Đông Nam Á liên kết với nhau."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 2. Tổ chức khu vực nào sau đây được thành lập ở Đông Nam Á năm 1963?",
+    options: [
+      "A. MAPHILINDO.",
+      "B. NAFTA.",
+      "C. APEC.",
+      "D. EU."
+    ],
+    answer: 0,
+    explain: "Năm 1963, tổ chức MAPHILINDO gồm Ma-lai-xi-a, Phi-líp-pin và In-đô-nê-xi-a được thành lập ở Đông Nam Á."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 3. Hiệp hội các quốc gia Đông Nam Á được thành lập năm 1967 tại",
+    options: [
+      "A. Ma-ni-la (Phi-lip-pin).",
+      "B. Cua-la Lăm-po (Ma-lai-xi-a).",
+      "C. Ba-li (In-đô-nê-xi-a).",
+      "D. Băng Cốc (Thái Lan)."
+    ],
+    answer: 3,
+    explain: "Ngày 8-8-1967, tại Băng Cốc (Thái Lan), Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập trên cơ sở Tuyên bố Băng Cốc."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 4. Các nước sáng lập ASEAN là",
+    options: [
+      "A. Việt Nam, Thái Lan, Phi-líp-pin, Xin-ga-po, Ma-lai-xi-a.",
+      "B. In-đô-nê-xi-a, Ma-lai-xi-a, Phi-lip-pin, Xin-ga-po, Thái Lan.",
+      "C. Thái Lan, Phi-lip-pin, Xin-ga-po, Ma-lai-xi-a, Mi-an-ma.",
+      "D. Lào, Thái Lan, Phi-líp-pin, Xin-ga-po, Ma-lai-xi-a"
+    ],
+    answer: 1,
+    explain: "5 nước sáng lập ASEAN ngày 8-8-1967 gồm: Ma-lai-xi-a, Xin-ga-po, Phi-líp-pin, Thái Lan và In-đô-nê-xi-a."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 5. Một trong những mục đích thành lập của ASEAN là",
+    options: [
+      "A. thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội trong khu vực.",
+      "B. tăng cường hợp tác quốc phòng, an ninh và hình thành liên minh phòng thủ.",
+      "C. thành lập một tổ chức chính trị, quân sự chung trong khu vực Đông Nam Á.",
+      "D. giải quyết tranh chấp trong khu vực bằng biện pháp quân sự hoà bình."
+    ],
+    answer: 0,
+    explain: "Mục đích thành lập của ASEAN là thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá trong khu vực thông qua hợp tác."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 9. Số lượng thành viên phát triển từ ASEAN 5 đến ASEAN 10 diễn ra trong",
+    options: [
+      "A. 30 năm (1967-1997).",
+      "B. 32 năm (1967-1999).",
+      "C. 17 năm (1967-1984).",
+      "D. 48 năm (1967-2015)."
+    ],
+    answer: 1,
+    explain: "Từ năm 1967 (5 nước sáng lập) đến năm 1999 (Cam-pu-chia gia nhập trở thành thành viên thứ 10), quá trình này diễn ra trong 32 năm (1967–1999)."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 10. Những quốc gia nào sau đây là thành viên thứ 8 và thứ 9 của ASEAN?",
+    options: [
+      "A. Việt Nam và Lào.",
+      "B. Lào và Mi-an-ma.",
+      "C. Cam-pu-chia và Bru-nây.",
+      "D. Bru-nây và Mi-an-ma."
+    ],
+    answer: 1,
+    explain: "Năm 1997, Lào và Mi-an-ma cùng gia nhập ASEAN, trở thành thành viên thứ 8 và thứ 9 của tổ chức."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 11. Cam-pu-chia là thành viên thứ mấy của ASEAN?",
+    options: [
+      "A.7.",
+      "B.8.",
+      "C. 9.",
+      "D. 10"
+    ],
+    answer: 3,
+    explain: "Năm 1999, Cam-pu-chia gia nhập ASEAN và trở thành thành viên thứ 10 của Hiệp hội."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 12. Một trong những sự kiện đánh dấu bước ngoặt của ASEAN trong giai đoạn 1967-1976",
+    options: [
+      "A. Hiệp ước Ba-li được kí kết.",
+      "B. Hiến chương ASEAN được thông qua.",
+      "C. ASEAN thành lập khu vực trung lập.",
+      "D. Cộng đồng ASEAN được thành lập."
+    ],
+    answer: 0,
+    explain: "Năm 1976, Hiệp ước Ba-li được kí kết là sự kiện đánh dấu bước ngoặt của ASEAN, thể hiện cam kết cao nhất của các nước thành viên nhằm xây dựng hòa bình, hữu nghị, hợp tác."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 13. Ban Thư ki ASEAN có trụ sở tại",
+    options: [
+      "A. Gia-các-ta (In-đô-nê-xi-a).",
+      "B. Băng Cốc (Thái Lan).",
+      "C. Hà Nội (Việt Nam).",
+      "D. Ma-ni-la (Phi-lip-pin)."
+    ],
+    answer: 0,
+    explain: "Ban Thư kí ASEAN được thành lập sau Hiệp ước Ba-li (1976) và đặt trụ sở tại Gia-các-ta (In-đô-nê-xi-a)."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 14. Trong giai đoạn 1999-2015, ASEAN đạt được thành tựu quan trọng nào sau đây?",
+    options: [
+      "A. Giải quyết xong mọi tranh chấp, xung đột trong khu vực.",
+      "B. Phát triển số lượng thành viên từ 5 lên 10 nước.",
+      "C. Ra Tuyên bố về khu vực hoà bình, tự do và trung lập.",
+      "D. Hiến chương ASEAN được thông qua"
+    ],
+    answer: 3,
+    explain: "Trong giai đoạn 1999–2015, năm 2007 Hiến chương ASEAN được thông qua, tạo cơ sở pháp lí quan trọng để hoàn thiện cơ cấu tổ chức."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 16. Tầm nhìn ASEAN 2020 được thông qua năm 1997 tại hội nghị nàc sau đây?",
+    options: [
+      "A. Hội nghị cấp cao ASEAN lần thứ 5 tại Băng Cốc.",
+      "B. Hội nghị thành lập tổ chức ASEAN tại Băng Cốc.",
+      "C. Hội nghị cấp cao ASEAN lần thứ 37 tại Hà Nội.",
+      "D. Hội nghị cấp cao ASEAN không chính thức lần thứ hai tại Ma-lai-xi-a."
+    ],
+    answer: 3,
+    explain: "Năm 1997, văn kiện Tầm nhìn ASEAN 2020 được thông qua tại Hội nghị cấp cao ASEAN không chính thức lần thứ hai tổ chức tại Ma-lai-xi-a."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 17. Văn kiện nào sau đây thể hiện ý tưởng xây dựng Cộng đồng ASEAN?",
+    options: [
+      "A. Tuyên bố Ba-li năm 1976",
+      "B. Tầm nhìn ASEAN 2025.",
+      "C. Hiệp ước Ba là năm 1976.",
+      "D. Tầm nhìn ASEAN 2020"
+    ],
+    answer: 3,
+    explain: "Tầm nhìn ASEAN 2020 (thông qua năm 1997) là văn bản đầu tiên đề xuất ý tưởng xây dựng một Cộng đồng ASEAN."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 19. Mục tiêu tổng quát của Cộng đồng ASEAN là xây dựng",
+    options: [
+      "A. một tổ chức hợp tác liên chính phủ có liên kết sâu rộng, dựa trên cơ sở pháp lí là Hiến chương ASEAN.",
+      "B. một tổ chức hợp tác liên chính phủ có liên kết sâu rộng theo mô hình siêu nhà nước.",
+      "C. xây dựng một chính phủ chung có liên kết sâu rộng, hướng tới một liên minh chính trị, quân sự.",
+      "D. 1 tổ chức hợp tác liên minh liên kết sâu rộng dựa trên cơ sở là luật pháp của các nước thành viên."
+    ],
+    answer: 0,
+    explain: "Mục tiêu xây dựng Cộng đồng ASEAN là xây dựng một tổ chức hợp tác liên chính phủ có liên kết sâu rộng, dựa trên cơ sở pháp lí là Hiến chương ASEAN."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 20. 22-11-2015, các nhà lãnh đạo ASEAN đã nhóm họp tại Ma-lai-xi-a, chính thức thành lập",
+    options: [
+      "A. Cộng đồng ASEAN.",
+      "B. Hội đồng các nước ASEAN.",
+      "C. Liên minh ASEAN.",
+      "D. Uỷ ban ASEAN."
+    ],
+    answer: 0,
+    explain: "Ngày 22-11-2015, tại Ma-lai-xi-a, các nhà lãnh đạo ASEAN đã kí Tuyên bố Cua-la Lăm-pơ, chính thức thành lập Cộng đồng ASEAN."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 22. Ý nào sau đây không đúng về Cộng đồng Chính trị – An ninh ASEAN (APSC)?",
+    options: [
+      "A. APSC tạo ra một liên minh quân sự ở khu vực Đông Nam Á.",
+      "B. APSC là khuôn khổ hợp tác chính trị - an ninh toàn diện.",
+      "C. APSC hướng đến xây dựng một môi trường hoà bình và an ninh.",
+      "D. APSC hoạt động dựa trên cơ sở tôn trọng các nguyên tắc cơ bản của ASEAN."
+    ],
+    answer: 0,
+    explain: "APSC không tạo ra một khối phòng thủ chung hay liên minh quân sự mà dựa trên các nguyên tắc cơ bản của ASEAN."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 23. Một trong những nội dung chỉnh của Cộng đồng Kinh tế ASEAN là",
+    options: [
+      "A. phát triển nguồn nhân lực có tri thức cao.",
+      "B. thúc đẩy chính sách cạnh tranh về kinh tế, bảo vệ người tiêu dùng.",
+      "C. cùng nhau xây dựng các hàng rào thuế quan cho từng quốc gia.",
+      "D. hướng tới xây dựng đồng tiền chung của Đông Nam Á."
+    ],
+    answer: 1,
+    explain: "AEC thúc đẩy chính sách cạnh tranh về kinh tế, bảo vệ người tiêu dùng, bảo vệ sở hữu trí tuệ, phát triển cơ sở hạ tầng, thương mại điện tử..."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 24. Một trong những nội dung chính hoạt động của Cộng đồng Văn hoá Xã hội ASEAN là xây dựng",
+    options: [
+      "A. tỉnh đoàn kết và thống nhất bền lâu giữa các quốc gia và dân tộc ASEAN.",
+      "B. liên kết về văn hoá và bản sắc giữa khu vực ASEAN với bên ngoài.",
+      "C. cơ sở hạ tầng cho các quốc gia thành viên trong khu vực.",
+      "D. chính sách an sinh xã hội, xoá đói giảm nghèo cho từng quốc gia."
+    ],
+    answer: 0,
+    explain: "Cộng đồng Văn hóa – Xã hội ASEAN (ASCC) hướng tới xây dựng tình đoàn kết và thống nhất bền lâu giữa các quốc gia và dân tộc ASEAN bằng cách tạo dựng bản sắc chung."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 25. Một trong những thách thức của Cộng đồng ASEAN là",
+    options: [
+      "A. sự đa dạng của các nước thành viên về chế độ chính trị, tôn giáo.",
+      "B. sự uy hiếp của các nước lớn ở khu vực Nam Á và Đông Á.",
+      "C. thay đổi cấu trúc địa – văn hoá ở khu vực Ấn Độ Dương.",
+      "D. khoáng cách về kinh tế giữa các nước ngày càng thu hẹp."
+    ],
+    answer: 0,
+    explain: "Sự đa dạng của các nước thành viên về chế độ chính trị, tôn giáo và khoảng cách phát triển kinh tế là một trong những thách thức đối với Cộng đồng ASEAN."
+  },
+  {
+    section: "Bài tập vận dụng",
+    q: "Câu 26. Nội dung nào sau đây không là triển vọng của Cộng đồng ASEAN?",
+    options: [
+      "A. Sự vươn lên của khu vực Đông Nam Á.",
+      "B. ASEAN có quan hệ rộng lớn với các đối tác bên ngoài.",
+      "C. Vị thế của ASEAN ngày càng được nâng cao trên trường quốc tế.",
+      "D. ASEAN trở thành một trong những trung tâm toàn cầu về quân sự."
+    ],
+    answer: 3,
+    explain: "ASEAN không phải là liên minh quân sự và không hướng tới trở thành trung tâm toàn cầu về quân sự."
+  },
+
+  // --- BÀI 4. SỰ RA ĐỜI VÀ PHÁT TRIỂN CỦA HIỆP HỘI CÁC QUỐC GIA ĐNÁ (19 CÂU) ---
+  {
+    section: "Bài 4",
+    q: "Câu 1: Hiệp hội các quốc gia ĐNA (ASEAN) được thành lập năm 1967 trong bối cảnh",
+    options: [
+      "A. trật tự hai cực Ianta đã sụp đổ hoàn toàn.",
+      "B. Việt Nam đã kết thúc cuộc kháng chiến chống Mĩ.",
+      "C. Khối thị trường chung châu Âu đang có nhiều khởi sắc.",
+      "D. Liên Xô và Mĩ đã tuyên bố chấm dứt Chiến tranh lạnh."
+    ],
+    answer: 2,
+    explain: "Những năm 50–60 của thế kỉ XX, xu thế khu vực hóa trên thế giới phát triển (tiêu biểu là Khối thị trường chung châu Âu - EEC) đã cổ vũ các nước Đông Nam Á liên kết với nhau."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 2: Hiệp hội các quốc gia ĐNA (ASEAN) được thành lập trong bối cảnh nào sau đây?",
+    options: [
+      "A. Trật tự thế giới hai cực Ianta sụp đổ.",
+      "B. Chiến tranh lạnh đã chấm dứt.",
+      "C. Nhiều tổ chức hợp tác khu vực ra đời.",
+      "D. Chủ nghĩa thực dân bị xóa bỏ hoàn toàn."
+    ],
+    answer: 2,
+    explain: "Xu hướng khu vực hóa phát triển với sự ra đời của nhiều tổ chức hợp tác khu vực trên thế giới đã tác động tới sự thành lập ASEAN."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 3: Một trong những mục đích thành lập của Hiệp hội các quốc gia Đông Nam Á",
+    options: [
+      "A. không sử dụng vũ lực hoặc đe dọa bằng vũ lực đối với nhau.",
+      "B. giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình.",
+      "C. thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội.",
+      "D. không can thiệp vào công việc nội bộ của bất kì nước nào."
+    ],
+    answer: 2,
+    explain: "Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hóa trong khu vực là mục đích thành lập của ASEAN (các ý A, B, D là nguyên tắc hoạt động)."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 4: Một trong những mục đích thành lập của Hiệp hội các quốc gia ĐNA (ASEAN) là",
+    options: [
+      "A. không sử dụng vũ lực hoặc đe dọa bằng vũ lực đối với nhau.",
+      "B. giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình",
+      "C. thúc đẩy hòa bình, ổn định khu vực thông qua tuân thủ Hiến chương Liên hợp quốc.",
+      "D. không can thiệp vào công việc nội bộ của bất kì nước nào."
+    ],
+    answer: 2,
+    explain: "ASEAN ra đời nhằm thúc đẩy hòa bình, ổn định khu vực thông qua tôn trọng công lí và nguyên tắc luật pháp, tuân thủ Hiến chương Liên hợp quốc."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 5: Một trong những mục đích thành lập của Hiệp hội các quốc gia ĐNA (ASEAN) là",
+    options: [
+      "A. không sử dụng vũ lực hoặc đe dọa bằng vũ lực đối với nhau.",
+      "B. giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình.",
+      "C. thúc đẩy hợp tác, giúp đỡ lẫn nhau về kinh tế, xã hội, văn hóa.",
+      "D. không can thiệp vào công việc nội bộ của bất kì nước nào."
+    ],
+    answer: 2,
+    explain: "Mục đích của ASEAN là thúc đẩy hợp tác, tích cực giúp đỡ lẫn nhau về kinh tế - xã hội, văn hóa, khoa học, kĩ thuật, hành chính."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 6: Năm 1995, quốc gia nào sau đây gia nhập Hiệp hội các quốc gia Đông Nam Á",
+    options: [
+      "A. Thái Lan.",
+      "B. Lào.",
+      "C. Bru-nây.",
+      "D. Việt Nam."
+    ],
+    answer: 3,
+    explain: "Năm 1995, Việt Nam chính thức gia nhập ASEAN, trở thành thành viên thứ 7 của tổ chức."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 7. Một trong 3 trụ cột trong quá trình xây dựng và phát triển của Cộng đồng ASEAN là",
+    options: [
+      "A. Cộng đồng Khoa học – Kĩ thuật.",
+      "B. Cộng đồng Kinh tế.",
+      "C. Cộng đồng Văn hóa – Thể thao.",
+      "D. Cộng đồng Quân sự."
+    ],
+    answer: 1,
+    explain: "Ba trụ cột của Cộng đồng ASEAN gồm: Cộng đồng Chính trị – An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hóa – Xã hội (ASCC)."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 8. Ở giữa Lá cờ của ASEAN là biểu tượng nào sau đây?",
+    options: [
+      "A. bó lúa 10 nhánh.",
+      "B. bó lúa 9 nhánh.",
+      "C. bó lúa 8 nhánh.",
+      "D. bó lúa 5 nhánh."
+    ],
+    answer: 0,
+    explain: "Biểu tượng ở giữa lá cờ ASEAN là bó lúa 10 nhánh màu vàng tượng trưng cho 10 nước Đông Nam Á gắn bó, đoàn kết."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 9. Trong giai đoạn (1967 - 1975), ASEAN là một tổ chức",
+    options: [
+      "A. non trẻ, hợp tác lỏng lẻo, chưa có vị thế trên trưòng quốc tế.",
+      "B. có sự khởi sắc mới về kinh tế.",
+      "C. hợp tác chặt chẽ, vị thế quốc tế được nâng cao.",
+      "D. đẩy mạnh các cuộc gặp gỡ ngoại giao."
+    ],
+    answer: 0,
+    explain: "Giai đoạn 1967–1976, ASEAN mới thành lập, bước đầu phát triển về cơ cấu tổ chức, hợp tác còn lỏng lẻo và chưa có vị thế lớn trên trường quốc tế."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 10. Yếu tố khách quan thúc đẩy sự ra đời của tổ chức ASEAN là",
+    options: [
+      "A. nhu cầu phát triển kinh tế của các quốc gia Đông Nam Á.",
+      "B. mong muốn duy trì hòa bình và ổn định khu vực.",
+      "C. các nước Đông Nam Á gặp khó khăn trong xây dựng và phát triển đất nước.",
+      "D. những tổ chức hợp tác mang tính khu vực trên thế giới xuất hiện ngày càng nhiều."
+    ],
+    answer: 3,
+    explain: "Sự xuất hiện ngày càng nhiều của các tổ chức hợp tác khu vực trên thế giới là yếu tố khách quan bên ngoài thúc đẩy sự ra đời của ASEAN."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 11. Yếu tố khách quan thúc đẩy sự ra đời của tổ chức ASEAN là",
+    options: [
+      "A. nhu cầu phát triển kinh tế của các quốc gia Đông Nam Á.",
+      "B. mong muốn duy trì hòa bình và ổn định khu vực.",
+      "C. các nước Đông Nam Á gặp khó khăn trong xây dựng và phát triển đất nước.",
+      "D. các cường quốc bên ngoài, nhất là Mỹ muốn can thiệp vào khu vực."
+    ],
+    answer: 3,
+    explain: "Sự can thiệp và lôi kéo của các cường quốc bên ngoài vào khu vực Đông Nam Á là tác động khách quan khiến các nước muốn liên kết để hạn chế ảnh hưởng từ bên ngoài."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 12. Sự kiện đánh dấu bước ngoặt của Hiệp hội các quốc gia ĐNA (ASEAN) là",
+    options: [
+      "A. Năm 1976, Hiệp ước Ba-li được kí kết.",
+      "B. Năm 1995, Việt Nam gia nhập ASEAN.",
+      "C. Năm 2007, Hiến chương ASEAN được thông qua.",
+      "D. Năm 2015, Cộng đồng ASEAN được thành lập."
+    ],
+    answer: 0,
+    explain: "Hiệp ước Ba-li được kí kết năm 1976 là sự kiện đánh dấu bước ngoặt của ASEAN."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 13. Mục tiêu quan trọng nhất của ASEAN hiện nay là",
+    options: [
+      "A. Xây dựng thành công cộng đồng ASEAN.",
+      "B. Thúc đẩy các mối quan hệ hữu nghị hợp tác giữa các nước thành viên.",
+      "C. Hợp tác có hiệu quả trên lĩnh vực chính trị.",
+      "D. Hợp tác có hiệu quả trên lĩnh vực kinh tế, văn hóa."
+    ],
+    answer: 0,
+    explain: "Từ năm 2015 đến nay, mục tiêu trọng tâm của ASEAN là xây dựng và phát triển vững mạnh Cộng đồng ASEAN trên cả ba trụ cột."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 14. Cơ hội lớn nhất của Việt Nam khi gia nhập tổ chức ASEAN là",
+    options: [
+      "A. Học hỏi, tiếp thu những thành tựu khoa học kĩ thuật tiên tiến.",
+      "B. Tiếp thu nền văn hóa đa dạng của các nước trong khu vực.",
+      "C. Củng cố được an ninh, quốc phòng.",
+      "D. Tranh thủ được sự giúp đỡ về vật chất từ các nước trong khu vực."
+    ],
+    answer: 0,
+    explain: "Cơ hội lớn nhất của Việt Nam khi gia nhập ASEAN là mở rộng hợp tác, tiếp thu thành tựu khoa học – kĩ thuật, công nghệ và kinh nghiệm quản lí tiên tiến để phát triển đất nước."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 15. Nội dung nào dưới đây phản ánh đúng nhận xét về quá trình phát triển từ ASEAN 5 lên ASEAN 10?",
+    options: [
+      "A. Quá trình mở rộng thành viên diễn ra nhanh chóng vì các quốc gia đều đã giành được độc lập.",
+      "B. Quá trình phát triển thành viên diễ ra lâu dài, trở ngại do có sự can thiệp của các nước lớn.",
+      "C. Quá trình phát triển thành viên diễn ra lâu dài, trở ngại do tác động của Chiến tranh lạnh.",
+      "D. Quá trình mở rộng thành viên diễn ra nhanh chóng vì tác động của xu thế toàn cầu hóa."
+    ],
+    answer: 2,
+    explain: "Quá trình phát triển từ ASEAN 5 lên ASEAN 10 kéo dài 32 năm (1967–1999) với nhiều trở ngại do tác động của cục diện Chiến tranh lạnh và vấn đề Cam-pu-chia."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 16. Nội dung nào dưới đây phản ánh đúng nhiệm vụ của Ban thư ký ASEAN quốc gia?",
+    options: [
+      "A. Điều phối và hỗ trợ công tác chuẩn bị của quốc gia cho các cuộc họp ASEAN.",
+      "B. Là nơi lưu trữ thông tin về tất cả các vấn đề liên quan đến ASEAN.",
+      "C. Thúc đẩy xây dựng bản sắc và nâng cao nhận thức về ASEAN .",
+      "D. Điều phối việc triển khai các quyết định của ASEAN ở khu vực."
+    ],
+    answer: 0,
+    explain: "Ban Thư kí ASEAN quốc gia có nhiệm vụ điều phối và hỗ trợ công tác chuẩn bị của quốc gia cho các cuộc họp của ASEAN."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 17. Nội dung nào dưới đây phản ánh đúng nhiệm vụ của Ban thư ký ASEAN quốc gia?",
+    options: [
+      "A. Điều phối việc triển khai các quyết định của ASEAN ở quốc gia.",
+      "B. Là nơi lưu trữ thông tin về tất cả các vấn đề liên quan đến ASEAN.",
+      "C. Thúc đẩy xây dựng bản sắc và nâng cao nhận thức về ASEAN .",
+      "D. Điều phối việc triển khai các quyết định của ASEAN ở khu vực."
+    ],
+    answer: 0,
+    explain: "Ban Thư kí ASEAN quốc gia chịu trách nhiệm điều phối việc triển khai các quyết định của ASEAN ở phạm vi quốc gia."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 18. Một trong những cơ hội của Việt Nam khi gia nhập tổ chức ASEAN là",
+    options: [
+      "A. Nền kinh tế Việt Nam được hội nhập với kinh tế các nước trong khu vực.",
+      "B. Sự cạnh tranh quyết liệt về kinh tế giữa nước ta với các nước trong khu vực.",
+      "C. Củng cố được an ninh, quốc phòng và trở thành quốc gia trung tâm của khu vực.",
+      "D. Hội nhập và đánh mất bản sắc và truyền thống văn hoá của dân tộc."
+    ],
+    answer: 0,
+    explain: "Gia nhập ASEAN tạo cơ hội để nền kinh tế Việt Nam hội nhập sâu rộng với kinh tế các nước trong khu vực và thế giới."
+  },
+  {
+    section: "Bài 4",
+    q: "Câu 19. Một trong những cơ hội của Việt Nam khi gia nhập tổ chức ASEAN là",
+    options: [
+      "A. Có điều kiện tiếp thu, học hỏi trình độ quản lý của các nước trong khu vực.",
+      "B. Sự cạnh tranh quyết liệt về kinh tế giữa nước ta với các nước trong khu vực.",
+      "C. Củng cố được an ninh, quốc phòng và trở thành quốc gia trung tâm của khu vực.",
+      "D. Hội nhập và đánh mất bản sắc và truyền thống văn hoá của dân tộc."
+    ],
+    answer: 0,
+    explain: "Việt Nam có điều kiện tiếp thu, học hỏi trình độ khoa học – kĩ thuật và quản lí tiên tiến từ các nước phát triển hơn trong khu vực."
+  },
+
+  // --- BÀI 5. CỘNG ĐỒNG ASEAN TỪ Ý TƯỞNG ĐẾN HIỆN THỰC (11 CÂU) ---
+  {
+    section: "Bài 5",
+    q: "Câu 1: Ý tưởng xây dựng Cộng đồng ASEAN đã",
+    options: [
+      "A. đáp ứng nguyện vọng của các nước thành viên về 1 khu vực gắn kết, hữu nghị, hợp tác.",
+      "B. làm cho mục tiêu hợp tác về chính trị- an ninh giữa các nước bị chi phối bởi quốc tế.",
+      "C. đời sống nhân dân thay đổi đáng kể do gia tăng số lượng thành viên trong Cộng đồng.",
+      "D. đáp ứng được tất cả các yêu cầu của các nước thành viên về sự phát triển kinh tế."
+    ],
+    answer: 0,
+    explain: "Việc xây dựng Cộng đồng ASEAN đáp ứng nguyện vọng của các quốc gia thành viên về một khu vực Đông Nam Á gắn kết, hữu nghị và hợp tác."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 2: Ý tưởng xây dựng Cộng đồng ASEAN khởi nguồn từ khi",
+    options: [
+      "A. Việt Nam gia nhập ASEAN.",
+      "B. ASEAN thành lập.",
+      "C. Hiệp ước Bali được kí kết.",
+      "D. thành viên thứ 10 được kết nạp."
+    ],
+    answer: 1,
+    explain: "Ý tưởng xây dựng Cộng đồng ASEAN đã khơi nguồn từ khi ASEAN thành lập năm 1967 với Tuyên bố Băng Cốc nêu mục tiêu xây dựng cộng đồng hòa bình, thịnh vượng."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 3: Một trong những mục tiêu xây dựng Cộng đồng ASEAN là",
+    options: [
+      "A. đưa ASEAN thành 1 cộng đồng với 3 trụ cột có mức liên kết sâu rộng và ràng buộc hơn.",
+      "B. thúc đẩy ASEAN tập trung mở rộng, phụ thuộc vào hợp tác với các nước trong liên minh châu Âu.",
+      "C. góp phần đưa ĐNA trở thành khu vực có tốc độ tăng trưởng bình quân cao nhất thế giới.",
+      "D. xoá bỏ các rào cản về tài chính, anh ninh, chính trị của các quốc gia trong khu vực ĐNA"
+    ],
+    answer: 0,
+    explain: "Mục tiêu của Cộng đồng ASEAN là đưa ASEAN thành một tổ chức hợp tác liên chính phủ có liên kết sâu rộng hơn trên cả 3 trụ cột, dựa trên Hiến chương ASEAN."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 4: Một trong những mục tiêu xây dựng Cộng đồng ASEAN là",
+    options: [
+      "A. phụ thuộc đầu tư bên ngoài.",
+      "B. liên kết tất cả các lĩnh vực.",
+      "C. mở rộng hợp tác với bên ngoài.",
+      "D. xoá bỏ đường biên giới ở khu vực."
+    ],
+    answer: 2,
+    explain: "Cộng đồng ASEAN hướng tới xây dựng một cộng đồng gắn kết về chính trị, liên kết về kinh tế, có trách nhiệm về xã hội và hợp tác mở rộng với bên ngoài."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 5: Một trong ba trụ cột của Cộng đồng ASEAN là",
+    options: [
+      "A. quốc phòng.",
+      "B. văn hoá-xã hội.",
+      "C. tài chính.",
+      "D. pháp luật."
+    ],
+    answer: 1,
+    explain: "Ba trụ cột của Cộng đồng ASEAN là: Chính trị – An ninh, Kinh tế, và Văn hóa – Xã hội."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 6: Một trong ba trụ cột của Cộng đồng ASEAN là",
+    options: [
+      "A. Quốc phòng.",
+      "B. Chính trị-an ninh.",
+      "C. Tài chính.",
+      "D. Pháp luật."
+    ],
+    answer: 1,
+    explain: "Cộng đồng Chính trị – An ninh ASEAN (APSC) là một trong ba trụ cột chính của Cộng đồng ASEAN."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 7: Một trong ba trụ cột của Cộng đồng ASEAN là",
+    options: [
+      "A. Quốc phòng.",
+      "B. Kinh tế.",
+      "C. Tài chính.",
+      "D. Pháp luật."
+    ],
+    answer: 1,
+    explain: "Cộng đồng Kinh tế ASEAN (AEC) là một trong ba trụ cột chính của Cộng đồng ASEAN."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 8: Xây dựng tầm nhìn cộng đồng ASEAN (sau năm 2025) được thông qua tại",
+    options: [
+      "A. Hội nghị cấp cao ASEAN lần thứ 37 tại Hà Nội (2020).",
+      "B. Hội nghị cấp cao ASEAN lần thứ 14 ở Thái Lan 2009.",
+      "C. Hội nghị cấp cao không chính thức tại Malaixia 1997.",
+      "D. Tuyên bố tại Băng Cốc 1967, thành lập tổ chức ASEAN."
+    ],
+    answer: 0,
+    explain: "Tháng 11-2020, Hội nghị cấp cao ASEAN lần thứ 37 tại Hà Nội đã thông qua Tuyên bố Hà Nội về Tầm nhìn Cộng đồng ASEAN sau năm 2025."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 9: Sau khi thành lập Cộng đồng ASEAN, các nước ASEAN tiếp tục đưa ra định hướng phát triển mới sau năm 2015 với nội dung nào sau đây?",
+    options: [
+      "A. Củng cố nền hoà bình ổn định an ninh của khu vực.",
+      "B. Tiếp tục củng cố sâu sắc hơn trong lĩnh vực kinh tế.",
+      "C. Giải quyết triệt để vấn đề Campuchia với Đông Dương.",
+      "D. Không được đe doạ vũ lực và sử dụng vũ lực với nhau."
+    ],
+    answer: 0,
+    explain: "Sau năm 2015, ASEAN tiếp tục củng cố hòa bình, ổn định, an ninh khu vực và thúc đẩy liên kết sâu rộng trên cả ba trụ cột."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 10: Sau gần một thập kỉ thành lập, cộng đồng ASEAN đang phải đối mặt với thách thức nào?",
+    options: [
+      "A. Mức độ liên kết khu vực ngày càng chặt chẽ.",
+      "B. Thể chế, chính sách, cơ chế hợp tác ngày càng hoàn thiện.",
+      "C. Sự đa dạng của các nước thành viên về chế độ chính trị, tôn giáo.",
+      "D. Vị thế của ASEAN ngày càng được nâng cao trên trường quốc tế."
+    ],
+    answer: 2,
+    explain: "Sự đa dạng của các nước thành viên về chế độ chính trị, tôn giáo và trình độ phát triển là thách thức lớn đối với Cộng đồng ASEAN."
+  },
+  {
+    section: "Bài 5",
+    q: "Câu 11: Trong trụ cột xây dựng cộng đồng văn hóa - xã hội của ASEAN, yếu tố nào được coi là trung tâm?",
+    options: [
+      "A. Phát triển con người.",
+      "B. Bình đẳng xã hội.",
+      "C. Bảo vệ môi trường.",
+      "D. Tạo dựng bản sắc."
+    ],
+    answer: 0,
+    explain: "Cộng đồng Văn hóa – Xã hội ASEAN (ASCC) hướng tới xây dựng một ASEAN lấy con người làm trung tâm, chú trọng phát triển con người và nâng cao phúc lợi xã hội."
+  }
+];
+
+// Pha màu nền nhẹ nhàng cho từng câu hỏi để đỡ đơn điệu
+const CARD_TINTS = [
+  "linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%)",
+  "linear-gradient(135deg, #ffffff 0%, #fffde7 100%)",
+  "linear-gradient(135deg, #ffffff 0%, #fff3e0 100%)",
+  "linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%)",
+  "linear-gradient(135deg, #fffde7 0%, #fff3e0 100%)",
+  "linear-gradient(135deg, #e3f2fd 0%, #fff8e1 100%)"
+];
+
+// Trạng thái phiên làm bài (thoát ứng dụng mở lại -> lượt = 1)
+let attemptCount = 1;
+let studentFullName = "";
+let studentClassName = "";
+let startTimeString = "";
+
+let activeQuestions = [];
+let currentIndex = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let answeredCurrent = false;
+
+// Hệ thống âm thanh Đúng / Sai bằng Web Audio API
+let audioCtx = null;
+
+function initAudio() {
+  try {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  } catch (e) {
+    console.warn("Audio init error:", e);
+  }
+}
+
+function playSound(isCorrect) {
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    if (isCorrect) {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+        gain.gain.setValueAtTime(0.01, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.45, now + idx * 0.09 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 0.36);
+      });
+    } else {
+      const notes = [196.00, 146.83];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+
+        gain.gain.setValueAtTime(0.01, now + idx * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.38, now + idx * 0.18 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.28);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.18);
+        osc.stop(now + idx * 0.18 + 0.3);
+      });
+    }
+  } catch (e) {
+    console.warn("Play sound error:", e);
+  }
+}
+
+// Hàm tiện ích
+function getFormattedTimestamp() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function updateAllAttemptBadges() {
+  document.getElementById("headerAttemptBadge").textContent = `🔄 Lượt làm bài: ${attemptCount}`;
+  document.getElementById("quizAttemptStat").textContent = `🔄 Lượt: ${attemptCount}`;
+  document.getElementById("resAttemptBadge").textContent = `Lượt làm bài: ${attemptCount}`;
+}
+
+// Luồng làm bài
+function startQuiz() {
+  const nameInput = document.getElementById("studentName");
+  const classInput = document.getElementById("studentClass");
+  const valMsg = document.getElementById("validationMsg");
+
+  const nameVal = nameInput.value.trim();
+  const classVal = classInput.value.trim();
+
+  if (!nameVal || !classVal) {
+    valMsg.classList.add("show");
+    if (!nameVal) {
+      nameInput.focus();
+    } else {
+      classInput.focus();
+    }
+    return;
+  }
+
+  valMsg.classList.remove("show");
+  initAudio();
+
+  studentFullName = nameVal;
+  studentClassName = classVal;
+  attemptCount = 1;
+
+  activeQuestions = [...QUESTIONS_DATA];
+  beginSession();
+}
+
+function retryQuiz() {
+  attemptCount += 1;
+  activeQuestions = shuffleArray(QUESTIONS_DATA);
+  beginSession();
+}
+
+function beginSession() {
+  startTimeString = getFormattedTimestamp();
+  currentIndex = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  answeredCurrent = false;
+
+  updateAllAttemptBadges();
+
+  document.getElementById("quizStudentInfo").textContent = `👤 ${studentFullName} | Lớp: ${studentClassName}`;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+
+  updateLiveStats();
+  renderQuestion();
+}
+
+function updateLiveStats() {
+  const total = activeQuestions.length;
+  const done = correctCount + wrongCount;
+  document.getElementById("statDone").textContent = `📝 Đã làm: ${done}/${total}`;
+  document.getElementById("statCorrect").textContent = `✅ Đúng: ${correctCount}`;
+  document.getElementById("statWrong").textContent = `❌ Sai: ${wrongCount}`;
+
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progressBar").style.width = `${pct}%`;
+}
+
+function renderQuestion() {
+  answeredCurrent = false;
+  const item = activeQuestions[currentIndex];
+  const total = activeQuestions.length;
+
+  const card = document.getElementById("questionCard");
+  card.style.background = CARD_TINTS[currentIndex % CARD_TINTS.length];
+
+  document.getElementById("qNumber").textContent = `Câu ${currentIndex + 1} / ${total}`;
+  document.getElementById("qSectionTag").textContent = item.section;
+  document.getElementById("qText").textContent = item.q;
+
+  const expBox = document.getElementById("explanationBox");
+  expBox.classList.remove("show");
+  expBox.innerHTML = "";
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = true;
+  nextBtn.classList.remove("active");
+  nextBtn.textContent = (currentIndex === total - 1) ? "Hoàn thành bài làm 🏁" : "Câu tiếp theo ➔";
+
+  const optionsList = document.getElementById("optionsList");
+  optionsList.innerHTML = "";
+
+  const letters = ["A", "B", "C", "D"];
+  item.options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+
+    const cleanText = optText.replace(/^[A-D][\.\:]\s*/i, "");
+
+    btn.innerHTML = `
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${cleanText}</span>
+    `;
+    btn.onclick = () => handleSelectOption(idx, btn);
+    optionsList.appendChild(btn);
+  });
+}
+
+function handleSelectOption(selectedIdx, clickedBtn) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+
+  const item = activeQuestions[currentIndex];
+  const allBtns = document.querySelectorAll("#optionsList .option-btn");
+  allBtns.forEach(b => {
+    b.disabled = true;
+  });
+
+  if (selectedIdx === item.answer) {
+    clickedBtn.classList.add("correct");
+    correctCount += 1;
+    playSound(true);
+  } else {
+    clickedBtn.classList.add("wrong");
+    allBtns[item.answer].classList.add("correct");
+    wrongCount += 1;
+    playSound(false);
+
+    const expBox = document.getElementById("explanationBox");
+    expBox.innerHTML = `💡 <strong>Giải thích:</strong> ${item.explain}`;
+    expBox.classList.add("show");
+  }
+
+  updateLiveStats();
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = false;
+  nextBtn.classList.add("active");
+}
+
+function nextQuestion() {
+  if (!answeredCurrent) return;
+  if (currentIndex < activeQuestions.length - 1) {
+    currentIndex += 1;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  const total = activeQuestions.length;
+  const percent = Math.round((correctCount / total) * 100);
+
+  document.getElementById("resNameClass").textContent = `${studentFullName} - Lớp ${studentClassName}`;
+  document.getElementById("resAttemptBadge").textContent = `Lượt làm bài: ${attemptCount}`;
+  document.getElementById("resScore").textContent = `${correctCount}/${total}`;
+  document.getElementById("resPercent").textContent = `Đạt ${percent}%`;
+
+  updateAllAttemptBadges();
+
+  const fbBox = document.getElementById("feedbackMsg");
+  fbBox.className = "feedback-msg";
+
+  if (percent >= 80) {
+    fbBox.classList.add("feedback-excellent");
+    fbBox.innerHTML = `🎉 Xin chúc mừng <strong>${studentFullName}</strong>! Em đạt kết quả xuất sắc (${correctCount}/${total} câu đúng). Em đã nắm rất vững kiến thức Chủ đề 2: ASEAN – Những chặng đường lịch sử!`;
+  } else if (percent >= 50) {
+    fbBox.classList.add("feedback-good");
+    fbBox.innerHTML = `👏 Chúc mừng <strong>${studentFullName}</strong> đã hoàn thành bài làm với ${correctCount}/${total} câu đúng! Em hãy nhấn "Làm lại bài" để rèn luyện thêm và chinh phục điểm tối đa nhé!`;
+  } else {
+    fbBox.classList.add("feedback-encourage");
+    fbBox.innerHTML = `💪 Cố gắng lên <strong>${studentFullName}</strong> nhé! Em đạt ${correctCount}/${total} câu đúng. Hãy xem kỹ phần giải thích ở các câu chưa đúng và nhấn "Làm lại bài" để củng cố kiến thức nào!`;
+  }
+
+  sendResultToGoogleSheet();
+}
+
+// Gửi kết quả lên Google Sheet khi có cấu hình URL
+function sendResultToGoogleSheet() {
+  if (!GOOGLE_SCRIPT_URL) return;
+
+  const payload = {
+    startTime: startTimeString,
+    fullName: studentFullName,
+    className: studentClassName,
+    attempt: attemptCount,
+    correctCount: `${correctCount}/${activeQuestions.length}`
+  };
+
+  try {
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) {
+    console.warn("Sheet sync error:", e);
+  }
+}
+</script>
+</body>
+</html>
